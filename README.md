@@ -17,6 +17,6 @@ Every platform is one record in [`_data/platforms.json`](_data/platforms.json), 
    node scripts/validate.mjs
    ```
 
-3. Open a pull request with an example URL for each link you add or change, and what it opened. The validator runs on every pull request.
+3. Open a pull request with an example URL for each link you add or change, and what it opened. **Validate data** checks the submitted JSON on every pull request, including forks. It uses the validator from `main`. If you need a new schema rule, get that change merged before submitting data that depends on it.
 
 You can edit the file in GitHub's web editor without cloning the repo.

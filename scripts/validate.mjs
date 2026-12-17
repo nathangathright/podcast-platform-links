@@ -149,7 +149,7 @@ function checkLink(where, link, collection) {
   const requires = Array.isArray(link.requires) ? link.requires : [];
   if (!Array.isArray(link.requires)) fail(where, 'requires must be an array');
   for (const name of requires)
-    if (!Object.hasOwn(VARIABLES, name))
+    if (!isString(name) || !Object.hasOwn(VARIABLES, name))
       fail(where, `unknown placeholder "${name}" in requires`);
   if (new Set(requires).size !== requires.length)
     fail(where, 'requires has duplicates');
@@ -165,6 +165,8 @@ function checkLink(where, link, collection) {
   if (link.template === undefined) {
     if (link.kind !== 'searchFallback')
       fail(where, `template is required for kind "${link.kind}"`);
+    else if (requires.length)
+      fail(where, 'requires must be empty without a template');
     return;
   }
   if (!isString(link.template)) return fail(where, 'template must be a string');
@@ -218,7 +220,7 @@ if (!Array.isArray(platforms)) {
     for (const key of Object.keys(platform))
       if (!RECORD_FIELDS.has(key)) fail(where, `unknown field "${key}"`);
 
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(platform.id ?? ''))
+    if (!isString(platform.id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(platform.id))
       fail(where, 'id must be lowercase letters, digits and hyphens');
     else {
       if (ids.has(platform.id)) fail(where, 'duplicate id');
@@ -251,6 +253,9 @@ if (!Array.isArray(platforms)) {
         platform.api.forEach((api, i) => {
           if (!isObject(api) || !isString(api.label))
             return fail(`${where}.api[${i}]`, 'needs a label and a url');
+          for (const key of Object.keys(api))
+            if (key !== 'label' && key !== 'url')
+              fail(`${where}.api[${i}]`, `unknown field "${key}"`);
           checkHttpUrl(`${where}.api[${i}].url`, api.url);
         });
     }

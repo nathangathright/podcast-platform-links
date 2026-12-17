@@ -1,9 +1,11 @@
 name: Validate data
 
 on:
-  pull_request:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
   push:
-    branches: [main]
+    # Test proposed validator changes on CI branches before they reach main.
+    branches: [main, 'ci/*']
 
 permissions:
   contents: read
@@ -13,10 +15,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # For PRs, keep the validator and executable files on the trusted branch.
+      # Never check out a PR head in this pull_request_target workflow.
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/validate.mjs
+      - name: Read submitted platform data
+        if: github.event_name == 'pull_request_target'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/_data/platforms.json?ref=$HEAD_SHA" \
+            > "$RUNNER_TEMP/platforms.json"
+      - name: Validate platform data
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request_target ]]; then
+            # Validation errors may quote arbitrary contributor text.
+            marker=$(uuidgen)
+            echo "::stop-commands::$marker"
+            trap 'echo "::$marker::"' EXIT
+            node scripts/validate.mjs "$RUNNER_TEMP/platforms.json"
+          else
+            node scripts/validate.mjs
+          fi
