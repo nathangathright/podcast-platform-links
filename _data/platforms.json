@@ -1933,6 +1933,40 @@
     ]
   },
   {
+    "id": "podsmith",
+    "name": "Podsmith",
+    "tags": [
+      "listenerDestination"
+    ],
+    "appLinks": [
+      {
+        "level": "app",
+        "kind": "deterministic",
+        "template": "podsmith://subscribe/${strippedFeedURL}",
+        "requires": [
+          "strippedFeedURL"
+        ],
+        "supports": [
+          "subscribeByFeed"
+        ],
+        "source": "https://podsmith.info/features.html"
+      },
+      {
+        "level": "app",
+        "kind": "deterministic",
+        "template": "podsmith://subscribe?url=${encodeURIComponent(feedURL)}",
+        "requires": [
+          "feedURL"
+        ],
+        "supports": [
+          "subscribeByFeed"
+        ],
+        "source": "https://podsmith.info/features.html"
+      }
+    ],
+    "notes": "Requires Podsmith 2.16 or later on iPhone or iPad. Links show the podcast with a Follow button."
+  },
+  {
     "id": "podurama",
     "name": "Podurama",
     "tags": [
