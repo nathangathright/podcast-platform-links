@@ -2050,6 +2050,39 @@
     ]
   },
   {
+    "id": "showsandstories",
+    "name": "Shows & Stories",
+    "tags": [
+      "listenerDestination"
+    ],
+    "webLinks": [
+      {
+        "level": "show",
+        "kind": "deterministic",
+        "template": "https://app.showsandstories.com/#/web/pod/${appleID}",
+        "requires": [
+          "appleID"
+        ],
+        "supports": [
+          "showDeepLink"
+        ]
+      },
+      {
+        "level": "show",
+        "kind": "deterministic",
+        "template": "https://app.showsandstories.com/#/web/url/${base64url(feedURL)}",
+        "requires": [
+          "feedURL"
+        ],
+        "supports": [
+          "showDeepLink",
+          "subscribeByFeed"
+        ]
+      }
+    ],
+    "notes": "Opens the show's episode list in the web player. Listening is available without an account or installation."
+  },
+  {
     "id": "siriusxm",
     "name": "SiriusXM",
     "tags": [
