@@ -2467,6 +2467,54 @@
     ]
   },
   {
+    "id": "wavecast",
+    "name": "WaveCast",
+    "tags": [
+      "listenerDestination"
+    ],
+    "webLinks": [
+      {
+        "level": "show",
+        "kind": "deterministic",
+        "template": "https://wavecast.fm/itunes${appleID}",
+        "requires": [
+          "appleID"
+        ],
+        "supports": [
+          "showDeepLink"
+        ]
+      },
+      {
+        "level": "show",
+        "kind": "deterministic",
+        "template": "https://wavecast.fm/itunes${appleID}/${slug}",
+        "requires": [
+          "appleID",
+          "slug"
+        ],
+        "supports": [
+          "showDeepLink",
+          "universalLink"
+        ]
+      },
+      {
+        "level": "episode",
+        "kind": "manualOnly",
+        "template": "https://wavecast.fm/itunes${appleID}/${slug}/${uniqueEpisodeID}",
+        "requires": [
+          "appleID",
+          "slug",
+          "uniqueEpisodeID"
+        ],
+        "supports": [
+          "episodeDeepLink",
+          "universalLink"
+        ]
+      }
+    ],
+    "notes": "Any slug works, and the site redirects to its own. The episode ID is the first 12 hex characters of the SHA-256 hash of the episode's <guid>. Add ?t= and a number of seconds to an episode link to start at that time. Only shows in Apple Podcasts' directory have pages."
+  },
+  {
     "id": "youtube",
     "name": "YouTube",
     "tags": [
