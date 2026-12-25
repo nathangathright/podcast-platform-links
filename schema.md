@@ -35,7 +35,14 @@ Every record needs at least one link method or API reference.
 | `template` | string | Yes, except for `searchFallback` | The URL pattern, with [placeholders](#placeholders). |
 | `requires` | string[] | Yes | Exactly the placeholders the template uses. |
 | `supports` | string[] | No | What the link can do. See [supports](#supports). |
+| `timestamp` | string | No | What to add to the end of `template` to start an episode at a given time. See [timestamps](#timestamps). |
 | `source` | URL | No | Public documentation or another public reference for the method. |
+
+### Timestamps
+
+`timestamp` is only for episode web links. It starts with `?`, `&` or `#` and uses `${seconds}` once, for the start time in whole seconds. For example, `?t=${seconds}` turns an episode link into one ending in `?t=600`, which starts at 10 minutes. Use `&` when the template already has a `?`.
+
+A link without `timestamp` means nobody has recorded one, not that the platform doesn't support it. If a platform uses another format, such as `1h2m3s`, describe it in `notes`.
 
 ## API reference
 
@@ -119,4 +126,5 @@ Tags describe a platform. They can overlap, and they aren't recommendations.
 - Each template's placeholders exactly match its `requires`, and only known placeholders and helpers are used.
 - A `deterministic` web link uses only public keys, and an `opensAppOnly` link uses no placeholders.
 - Each template parses as a URL once sample values are filled in. Web links are `http(s)` and app links use a custom scheme.
+- A `timestamp` is on an episode web link, uses only `${seconds}`, and starts with the right character for its template.
 - `source` and API URLs parse as `http(s)` URLs.
