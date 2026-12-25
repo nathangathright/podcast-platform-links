@@ -2509,10 +2509,11 @@
         "supports": [
           "episodeDeepLink",
           "universalLink"
-        ]
+        ],
+        "timestamp": "?t=${seconds}"
       }
     ],
-    "notes": "Any slug works, and the site redirects to its own. The episode ID is the first 12 hex characters of the SHA-256 hash of the episode's <guid>. Add ?t= and a number of seconds to an episode link to start at that time. Only shows in Apple Podcasts' directory have pages."
+    "notes": "Any slug works, and the site redirects to its own. The episode ID is the first 12 hex characters of the SHA-256 hash of the episode's <guid>. Only shows in Apple Podcasts' directory have pages. A show that's new there may return a 404 until WaveCast adds it."
   },
   {
     "id": "youtube",
