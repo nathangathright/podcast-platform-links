@@ -18,5 +18,8 @@
     {%- if m.supports and m.supports.size > 0 %}
     <div><dt>Supports</dt><dd>{% for s in m.supports %}{{ site.data.labels.supports[s] | default: s }}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd></div>
     {%- endif %}
+    {%- if m.timestamp %}
+    <div><dt>Timestamp</dt><dd><code>{{ m.timestamp | escape }}</code></dd></div>
+    {%- endif %}
   </dl>
 </li>

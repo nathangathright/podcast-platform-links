@@ -85,6 +85,7 @@ const LINK_FIELDS = new Set([
   'template',
   'requires',
   'supports',
+  'timestamp',
   'source',
 ]);
 
@@ -134,6 +135,29 @@ function fill(template) {
   });
 }
 
+// A timestamp is a suffix for the template, such as "?t=${seconds}".
+function checkTimestamp(where, link, collection) {
+  const { template, timestamp } = link;
+  if (collection !== 'webLinks' || link.level !== 'episode')
+    fail(where, 'timestamp is only for episode web links');
+  if (
+    !isString(timestamp) ||
+    !/^[?&#][^\s${}]*\$\{seconds\}[^\s${}]*$/.test(timestamp)
+  )
+    return fail(
+      where,
+      'timestamp must start with "?", "&" or "#" and use "${seconds}" once',
+    );
+  if (!isString(template)) return fail(where, 'timestamp needs a template');
+  const hasQuery = template.includes('?');
+  if (timestamp[0] === '?' && hasQuery)
+    fail(where, 'timestamp must start with "&" because the template has a "?"');
+  if (timestamp[0] === '&' && !hasQuery)
+    fail(where, 'timestamp must start with "?" because the template has no "?"');
+  if (timestamp[0] === '#' && template.includes('#'))
+    fail(where, 'timestamp cannot add a second "#" to the template');
+}
+
 function checkLink(where, link, collection) {
   if (!isObject(link)) return fail(where, 'must be an object');
   for (const key of Object.keys(link))
@@ -161,6 +185,7 @@ function checkLink(where, link, collection) {
         if (!SUPPORTS.has(support)) fail(where, `unknown support "${support}"`);
   }
   if (link.source !== undefined) checkHttpUrl(`${where}.source`, link.source);
+  if (link.timestamp !== undefined) checkTimestamp(where, link, collection);
 
   if (link.template === undefined) {
     if (link.kind !== 'searchFallback')

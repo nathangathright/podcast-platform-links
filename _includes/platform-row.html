@@ -4,7 +4,7 @@
 {%- assign app = p.appLinks | default: none -%}
 {%- assign methods = web | concat: app -%}
 {%- capture levels -%}{%- for level in site.data.labels.levels -%}{%- assign found = methods | where: "level", level[0] -%}{%- if found.size > 0 -%}{{ level[0] }} {% endif -%}{%- endfor -%}{%- endcapture -%}
-{%- capture search -%}{{ p.name }} {{ p.id }} {% for t in p.tags %}{{ site.data.labels.tags[t] }} {% endfor %}{% for m in methods %}{{ m.template }} {% endfor %}{%- endcapture -%}
+{%- capture search -%}{{ p.name }} {{ p.id }} {% for t in p.tags %}{{ site.data.labels.tags[t] }} {% endfor %}{% for m in methods %}{{ m.template }} {% if m.timestamp %}timestamp {{ m.timestamp }} {% endif %}{% endfor %}{%- endcapture -%}
 <details class="platform" id="{{ p.id }}" data-row data-tags="{{ p.tags | join: ' ' }}" data-levels="{{ levels | strip }}" data-search="{{ search | downcase | escape }}">
   <summary>
     <span class="name">
