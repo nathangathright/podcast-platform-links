@@ -203,6 +203,30 @@
     ]
   },
   {
+    "id": "atheer",
+    "name": "Atheer Podcasts",
+    "tags": [
+      "listenerDestination"
+    ],
+    "webLinks": [
+      {
+        "level": "show",
+        "kind": "deterministic",
+        "template": "https://atheerapp.org/podcast/?f=${encodeURIComponent(feedURL)}",
+        "requires": [
+          "feedURL"
+        ],
+        "supports": [
+          "showDeepLink",
+          "subscribeByFeed",
+          "universalLink"
+        ],
+        "source": "https://atheerapp.org/.well-known/apple-app-site-association"
+      }
+    ],
+    "notes": "The iPhone and iPad app loads the RSS feed from f. Add n for the show title, a for the author and i for the artwork URL. Without n, the app and web preview show a generic title."
+  },
+  {
     "id": "audacy",
     "name": "Audacy",
     "tags": [
