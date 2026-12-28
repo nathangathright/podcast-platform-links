@@ -2540,6 +2540,45 @@
     "notes": "Any slug works, and the site redirects to its own. The episode ID is the first 12 hex characters of the SHA-256 hash of the episode's <guid>. Only shows in Apple Podcasts' directory have pages. A show that's new there may return a 404 until WaveCast adds it."
   },
   {
+    "id": "wherever",
+    "name": "Wherever",
+    "tags": [
+      "listenerDestination"
+    ],
+    "webLinks": [
+      {
+        "level": "show",
+        "kind": "deterministic",
+        "template": "https://wherever.audio/show?rssUrl=${encodeURIComponent(feedURL)}",
+        "requires": [
+          "feedURL"
+        ],
+        "supports": [
+          "showDeepLink",
+          "subscribeByFeed",
+          "universalLink"
+        ],
+        "source": "https://docs.wherever.audio/developers.html"
+      },
+      {
+        "level": "episode",
+        "kind": "deterministic",
+        "template": "https://wherever.audio/listen?rssUrl=${encodeURIComponent(feedURL)}&itemGuid=${encodeURIComponent(episodeGUID)}",
+        "requires": [
+          "feedURL",
+          "episodeGUID"
+        ],
+        "supports": [
+          "episodeDeepLink",
+          "universalLink"
+        ],
+        "timestamp": "&t=${seconds}",
+        "source": "https://docs.wherever.audio/developers.html"
+      }
+    ],
+    "notes": "Reads the feed directly, so shows don't need to be in a directory. If the episode GUID isn't in the feed, the link opens the newest episode."
+  },
+  {
     "id": "youtube",
     "name": "YouTube",
     "tags": [
