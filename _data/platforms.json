@@ -1957,6 +1957,133 @@
     ]
   },
   {
+    "id": "podscud",
+    "name": "Podscud",
+    "tags": [
+      "listenerDestination"
+    ],
+    "webLinks": [
+      {
+        "level": "show",
+        "kind": "deterministic",
+        "template": "https://podscud.com/open?url=${encodeURIComponent(feedURL)}",
+        "requires": [
+          "feedURL"
+        ],
+        "supports": [
+          "showDeepLink",
+          "universalLink"
+        ]
+      },
+      {
+        "level": "show",
+        "kind": "deterministic",
+        "template": "https://podscud.com/open?itunes_id=${appleID}",
+        "requires": [
+          "appleID"
+        ],
+        "supports": [
+          "showDeepLink",
+          "universalLink"
+        ]
+      },
+      {
+        "level": "show",
+        "kind": "deterministic",
+        "template": "https://podscud.com/open?podcastindex_id=${podcastIndexShowID}",
+        "requires": [
+          "podcastIndexShowID"
+        ],
+        "supports": [
+          "showDeepLink",
+          "universalLink"
+        ]
+      },
+      {
+        "level": "show",
+        "kind": "apiLookup",
+        "template": "https://podscud.com/podcast/${uniquePlatformID}",
+        "requires": [
+          "uniquePlatformID"
+        ],
+        "supports": [
+          "showDeepLink",
+          "universalLink"
+        ]
+      },
+      {
+        "level": "episode",
+        "kind": "manualOnly",
+        "template": "https://podscud.com/entry/${uniqueEpisodeID}",
+        "requires": [
+          "uniqueEpisodeID"
+        ],
+        "supports": [
+          "episodeDeepLink",
+          "universalLink"
+        ]
+      }
+    ],
+    "appLinks": [
+      {
+        "level": "app",
+        "kind": "deterministic",
+        "template": "podscud://open?url=${encodeURIComponent(feedURL)}",
+        "requires": [
+          "feedURL"
+        ],
+        "supports": [
+          "showDeepLink"
+        ]
+      },
+      {
+        "level": "app",
+        "kind": "deterministic",
+        "template": "podscud://open?itunes_id=${appleID}",
+        "requires": [
+          "appleID"
+        ],
+        "supports": [
+          "showDeepLink"
+        ]
+      },
+      {
+        "level": "app",
+        "kind": "deterministic",
+        "template": "podscud://open?podcastindex_id=${podcastIndexShowID}",
+        "requires": [
+          "podcastIndexShowID"
+        ],
+        "supports": [
+          "showDeepLink"
+        ]
+      },
+      {
+        "level": "app",
+        "kind": "apiLookup",
+        "template": "podscud://podcast/${uniquePlatformID}",
+        "requires": [
+          "uniquePlatformID"
+        ],
+        "supports": [
+          "showDeepLink"
+        ]
+      },
+      {
+        "level": "app",
+        "kind": "manualOnly",
+        "template": "podscud://entry/${uniqueEpisodeID}",
+        "requires": [
+          "uniqueEpisodeID"
+        ],
+        "supports": [
+          "episodeDeepLink"
+        ]
+      }
+    ],
+    "notes": "Only shows in Podscud's catalog have pages. A show that's missing or new may return a 404 until Podscud adds it. Feed URLs must include the protocol."
+  },
+  {
     "id": "podsmith",
     "name": "Podsmith",
     "tags": [
