@@ -2080,7 +2080,8 @@
           "episodeDeepLink"
         ]
       }
-    ]
+    ],
+    "notes": "Only shows in Podscud's catalog have pages. A show that's missing or new may return a 404 until Podscud adds it. Feed URLs must include the protocol."
   },
   {
     "id": "podsmith",
